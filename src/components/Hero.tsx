@@ -43,7 +43,9 @@ export function Hero({ pose }: { pose: Pose }) {
   return (
     <div className={`hero hero--${pose}`}>
       <div className="hero__shadow" />
-      <img className="hero__img" src={running ? run : still} alt="" />
+      {/* both stay mounted so the run loop is already downloaded when a leap starts */}
+      <img className={`hero__img${running ? ' is-off' : ''}`} src={still} alt="" />
+      <img className={`hero__img hero__img--run${running ? '' : ' is-off'}`} src={run} alt="" />
       {/* the sword cuts her in two: a second copy supplies the other half */}
       {pose === 'blade' && <img className="hero__img hero__img--top" src={still} alt="" />}
       <Effect pose={pose} />
