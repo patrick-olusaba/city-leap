@@ -1,3 +1,4 @@
+import logo from '../assets/logo.webp';
 import { InfoIcon, SlidersIcon } from './Icons';
 
 interface Props {
@@ -9,10 +10,7 @@ export function Header({ onSettings, onHelp }: Props) {
   return (
     <header className="header">
       <div className="brand">
-        <div className="logo" aria-label="City Leap">
-          <span className="logo__top">City</span>
-          <span className="logo__bottom">Leap</span>
-        </div>
+        <img className="logo" src={logo} alt="City Leap" />
       </div>
       <nav className="header__nav">
         <button className="pill" onClick={onSettings}><SlidersIcon /> Settings</button>

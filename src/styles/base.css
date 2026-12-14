@@ -97,21 +97,11 @@ button:disabled {
   pointer-events: auto;
 }
 
-.brand { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-self: flex-start; gap: 12px; }
 
-.logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 0.86;
-  font-family: var(--font-logo);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  paint-order: stroke fill;
-  rotate: -4deg;
-}
-.logo__top { font-size: clamp(15px, 1.6vw, 28px); color: #ffe27a; -webkit-text-stroke: 5px #3a1052; }
-.logo__bottom { font-size: clamp(24px, 2.6vw, 46px); color: #ff8a3c; -webkit-text-stroke: 7px #3a1052; text-shadow: 0 4px 0 #3a1052; }
+/* taller than the bar, so it hangs a little over the sky */
+.logo { display: block; align-self: flex-start; height: clamp(70px, 17vh, 160px); width: auto; margin-top: 2px; filter: drop-shadow(0 4px 6px #000a); pointer-events: none; }
+@media (max-width: 560px) { .logo { height: 74px; } }
 
 
 .header__nav {

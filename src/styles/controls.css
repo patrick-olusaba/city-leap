@@ -149,37 +149,37 @@
 
 /* ---------- casino finish: top bar, buttons, balance ---------- */
 .header {
-  background: linear-gradient(#1c0b06f2, #3a170ccc);
+  background: linear-gradient(#071544f5, #0d2a72e6);
   border-bottom: 2px solid #e8b84a;
-  box-shadow: 0 1px 0 #6b4410, 0 8px 18px #0008;
+  box-shadow: 0 1px 0 #1d6fd8, 0 8px 18px #0008;
 }
-.pill { border: 1px solid #e8b84a99; color: #ffe9b0; background: linear-gradient(#4a2414, #1f0d07); box-shadow: inset 0 1px 0 #fff3, 0 3px 6px #0007; }
+.pill { border: 1px solid #e8b84a99; color: #ffe9b0; background: linear-gradient(#1b4ab0, #0a1f5c); box-shadow: inset 0 1px 0 #fff3, 0 3px 6px #0007; }
 .pill { border-radius: 999px; padding: 9px 16px; }
-.pill:hover { background: linear-gradient(#6b351d, #2e140a); }
+.pill:hover { background: linear-gradient(#2563d6, #0f2c7a); }
 
-.controls { background: radial-gradient(ellipse at 50% 0, #4a1d12, #150806 75%); border-top: 2px solid #e8b84a; box-shadow: inset 0 3px 0 #6b4410; }
+.controls { background: radial-gradient(ellipse at 50% 0, #1647a8, #06102f 75%); border-top: 2px solid #e8b84a; box-shadow: inset 0 3px 0 #1d6fd8; }
 
 /* one glossy gold-rimmed shape; each kind only sets its two colours */
 .btn, .btn--bar:disabled, .btn--go:hover:not(:disabled), .btn--go:disabled {
-  --top: #6a3a24; --bottom: #2a120a;
+  --top: #2a62c9; --bottom: #0c2266;
   color: #ffe9b0;
   border: 2px solid #e8b84a;
   background: linear-gradient(#ffffff40, #ffffff0a 48%, #0000 50%), linear-gradient(var(--top), var(--bottom));
-  box-shadow: inset 0 -4px 0 #0006, 0 0 0 1px #5a3808, 0 6px 12px #0009;
+  box-shadow: inset 0 -4px 0 #0006, 0 0 0 1px #06102f, 0 6px 12px #0009;
   text-shadow: 0 2px 2px #000a;
 }
 .btn--go, .btn--go:hover:not(:disabled), .btn--go:disabled { --top: #ff9a2e; --bottom: #b3200f; color: #fff; }
 .btn--go.btn--wide, .btn--go.btn--wide:hover:not(:disabled), .btn--go.btn--wide:disabled { --top: #4fd95a; --bottom: #0b6b2c; }
 .btn--cash:not(:disabled) { --top: #ffd75a; --bottom: #a86a00; color: #fff; }
 .btn:hover:not(:disabled) { filter: brightness(1.14); }
-.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 -1px 0 #0006, 0 0 0 1px #5a3808, 0 2px 4px #0009; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 -1px 0 #0006, 0 0 0 1px #06102f, 0 2px 4px #0009; }
 .btn:disabled { filter: grayscale(0.7) brightness(0.65); }
 
 /* quick bets look like chips */
 .bet-group--presets .btn { width: clamp(46px, 7.5vh, 76px); padding: 0; border-radius: 50%; border: 4px dashed #ffe9b0; --top: #2f6fd0; --bottom: #10285c; }
 
-.bet-input { border: 2px solid #e8b84a; background: #0d0503; color: #ffd75a; box-shadow: inset 0 3px 8px #000; }
-.status { background: linear-gradient(#1c0b06, #0a0403); border-top: 1px solid #6b4410; color: #ffe9b0; }
+.bet-input { border: 2px solid #e8b84a; background: #040b24; color: #ffd75a; box-shadow: inset 0 3px 8px #000; }
+.status { background: linear-gradient(#0a1b52, #040b24); border-top: 1px solid #1d6fd8; color: #ffe9b0; }
 .status b { color: #ffd75a; }
 
 /* DASH (auto-run) must not be mistaken for BET / LEAP: purple pill, set apart, smaller */
@@ -199,3 +199,5 @@
 .help__page > .btn--go:not(.btn--wide) { margin: 0; }
 .help__row--gold .lantern { width: clamp(130px, 16vw, 220px); }
 .help__row--gold .lantern__label { font-size: clamp(26px, 3.4vw, 46px); }
+/* gold chips so they stand out on the navy bar */
+.controls .bet-group--presets .btn { --top: #ffd75a; --bottom: #b86e00; border-color: #fff3c4; color: #fff; }
