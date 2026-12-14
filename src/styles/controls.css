@@ -201,3 +201,26 @@
 .help__row--gold .lantern__label { font-size: clamp(26px, 3.4vw, 46px); }
 /* gold chips so they stand out on the navy bar */
 .controls .bet-group--presets .btn { --top: #ffd75a; --bottom: #b86e00; border-color: #fff3c4; color: #fff; }
+
+/* ---------- phones: quick bets, then amount, then one big play button ---------- */
+@media (max-width: 560px) {
+  .controls { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+  .controls .bet-group { display: grid; width: 100%; gap: 8px; }
+  .controls .btn { height: 44px; min-width: 0; padding: 0 6px; font-size: 14px; }
+
+  .controls .bet-group--presets { order: 1; grid-template-columns: repeat(4, 1fr); }
+  .controls .bet-group--presets .btn { width: 100%; height: 38px; border-radius: 999px; border-width: 2px; border-style: solid; font-size: 16px; }
+
+  .controls--bet .bet-group:first-child { order: 2; grid-template-columns: 1fr 1fr 2.2fr 1fr 1fr; }
+  .controls .btn--square { width: 100%; font-size: 24px; }
+  .controls .bet-input { width: 100%; height: 44px; }
+
+  .controls--bet .bet-group:last-child { order: 3; }
+  .controls .bet-group:last-child:not(.bet-group--presets) { grid-template-columns: 1fr 2fr; }
+  .controls--run .bet-group:first-child { grid-template-columns: 1fr 1fr; }
+  .controls--run .bet-group:first-child .btn { height: 50px; }
+
+  .controls .btn--go { height: 60px; margin: 0; font-size: 20px; }
+  .controls .btn--go.btn--wide { min-width: 0; font-size: 28px; }
+}
+@media (max-width: 400px) { .header { padding: 0 10px; } .pill { white-space: nowrap; gap: 5px; padding: 7px 9px; font-size: 12px; } }
