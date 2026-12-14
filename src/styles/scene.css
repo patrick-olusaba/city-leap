@@ -1,0 +1,196 @@
+/* ---------- backdrop: one picture in two layers, far city (slow) and road (full speed) ---------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: url('../assets/sky.webp') repeat-x;
+  background-size: auto 100%;
+  background-position: calc(var(--step) * var(--pitch) * -0.15) 0;
+  transition: background-position 0.4s ease-in-out;
+}
+
+/* bottom 26.14% of the same picture, so it lines up exactly */
+.road {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 26.14%;
+  background: url('../assets/road.webp') repeat-x;
+  background-size: auto 100%;
+  background-position: calc(var(--step) * var(--pitch) * -1) 0;
+  transition: background-position 0.4s ease-in-out;
+}
+
+/* ---------- bridge ---------- */
+.track {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--pitch) * 0.5);
+  width: calc(var(--pitch) * 29);
+  height: calc(var(--pitch) * 3.05);
+  transform: translateX(calc(var(--step) * var(--pitch) * -1));
+  transition: transform 0.4s ease-in-out;
+}
+
+.rope { position: absolute; inset: 0 0 auto 0; height: 3px; background: #1a2030; box-shadow: 0 2px 3px #0008; }
+
+/* finish gate */
+.arch {
+  position: absolute;
+  left: calc(var(--pitch) * 25.6);
+  bottom: calc(var(--pitch) * -0.12);
+  width: calc(var(--pitch) * 2);
+  height: calc(var(--pitch) * 2.3);
+  border: 6px solid #e9f6ff;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 0 22px #7fd4ff, inset 0 0 22px #7fd4ff88;
+}
+
+/* ---------- lanterns ---------- */
+.lantern {
+  position: absolute;
+  top: 0;
+  left: calc(var(--pitch) * (var(--k) + 0.93));
+  width: calc(var(--pitch) * 0.84);
+  aspect-ratio: 100 / 162;
+  transform-origin: 50% 0;
+  animation: sway 3.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--k) * -0.45s);
+  transition: translate 0.25s;
+}
+@keyframes sway { from { rotate: -2.2deg; } to { rotate: 2.2deg; } }
+
+.lantern__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lantern--plain .lantern__svg { filter: drop-shadow(0 0 12px #35d4ffaa); }
+.lantern--festival .lantern__svg { filter: drop-shadow(0 0 10px #58e6d9) drop-shadow(0 0 22px #a04bff); }
+.lantern--golden .lantern__svg { filter: drop-shadow(0 0 14px #ffe15a) drop-shadow(0 0 30px #ffb000); }
+.lantern--next { translate: 0 calc(var(--pitch) * 0.14); }
+.lantern--next .lantern__svg { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 26px #fff3b0); }
+
+.lantern__label {
+  position: absolute;
+  inset: 43% 0 auto 0;
+  text-align: center;
+  font-family: var(--font-logo);
+  font-size: calc(var(--pitch) * 0.22);
+  color: #fff;
+  text-shadow: 0 2px 3px #000, 0 0 8px #000c;
+  white-space: nowrap;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: absolute;
+  left: calc(var(--pitch) * (var(--slot) + 0.35));
+  bottom: 8%; /* feet on the road surface */
+  z-index: 3;
+  width: calc(var(--pitch) * 1.6);
+  aspect-ratio: 1;
+  transition: left 0.4s ease-in-out;
+  pointer-events: none;
+}
+.hero__shadow { position: absolute; inset: auto 18% 0 22%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, #000c, #0000); }
+.hero__img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; transform-origin: 50% 100%; }
+.hero--idle .hero__img { animation: bob 1.8s ease-in-out infinite; }
+.hero--hop .hero__img { animation: hop 0.42s ease-out; }
+.hero--cheer .hero__img { animation: cheer 0.5s ease-in-out infinite alternate; }
+.hero--crush .hero__img { animation: caught 1.4s 0.4s ease-in-out forwards; }
+@keyframes bob { 50% { transform: scale(1.02, 0.975); } }
+@keyframes hop {
+  22% { transform: scale(1.08, 0.88); }
+  58% { transform: translateY(calc(var(--pitch) * -0.6)) rotate(-6deg) scale(0.96, 1.07); }
+}
+@keyframes cheer {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(calc(var(--pitch) * -0.3)) rotate(4deg); }
+}
+@keyframes caught {
+  10%, 30%, 50% { transform: rotate(-5deg) scale(1, 0.94); }
+  20%, 40%, 60% { transform: rotate(5deg) scale(1, 0.94); }
+  100% { transform: scale(0.95, 0.82); }
+}
+/* ---------- wheel losses ---------- */
+.fx, .fx i { position: absolute; }
+.fx { inset: 0; }
+
+/* the trap: a net drops over her and tightens */
+.fx--net svg { position: absolute; left: -10%; bottom: -3%; width: 120%; height: 116%; overflow: visible; filter: drop-shadow(0 5px 4px #0009); transform-origin: 50% 100%; animation: net-drop 0.45s cubic-bezier(0.5, 0, 1, 1) backwards, net-settle 1.1s 0.45s ease-out forwards; }
+@keyframes net-drop { from { translate: 0 -220%; scale: 0.6 1.2; } }
+@keyframes net-settle { 18% { scale: 1.14 0.84; } 40% { scale: 0.93 0.95; rotate: -3deg; } 62% { scale: 1.02 0.87; rotate: 2deg; } 100% { scale: 1 0.86; rotate: 0deg; } }
+.fx__dust i { bottom: 0; left: 42%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #e8dcc4cc, #e8dcc400); opacity: 0; animation: dust 0.7s 0.42s ease-out; }
+.fx__dust i:nth-child(1) { --x: -330%; } .fx__dust i:nth-child(2) { --x: -200%; } .fx__dust i:nth-child(3) { --x: -90%; }
+.fx__dust i:nth-child(4) { --x: 90%; } .fx__dust i:nth-child(5) { --x: 200%; } .fx__dust i:nth-child(6) { --x: 330%; }
+@keyframes dust { 0% { opacity: 1; } 100% { translate: var(--x) -40%; scale: 2; opacity: 0; } }
+
+/* fire: flames climb, she ends up scorched and smoking */
+.hero--flame .hero__img { animation: roast 1.8s ease-in forwards; }
+@keyframes roast {
+  30% { filter: sepia(1) saturate(7) hue-rotate(-25deg) brightness(1.2); }
+  100% { filter: brightness(0.12); }
+}
+.fx--flame > i {
+  bottom: 0;
+  left: calc(14% + var(--i) * 8%);
+  width: 20%;
+  height: 26%;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(ellipse at 50% 78%, #fff6a0 0 18%, #ffa51f 45%, #e2300f 70%, #0000 72%);
+  transform-origin: 50% 100%;
+  mix-blend-mode: hard-light;
+  animation: flicker 0.28s calc(var(--i) * -0.07s) ease-in-out infinite alternate, blaze 2.3s ease-out forwards;
+}
+@keyframes flicker { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes blaze { 0% { scale: 0.2; } 35% { scale: 1.3 2.6; } 75% { scale: 1 1.6; opacity: 1; } 100% { scale: 0.5; opacity: 0.35; } }
+.fx--flame > i:nth-of-type(3n + 2) { bottom: 9%; }
+.fx--flame > i:nth-of-type(3n) { bottom: 18%; }
+.fx__smoke i { left: calc(30% + var(--i) * 8%); bottom: 45%; width: 18%; aspect-ratio: 1; border-radius: 50%; background: #3338; opacity: 0; animation: smoke 1.1s calc(0.8s + var(--i) * 0.18s) ease-out infinite; }
+@keyframes smoke { 20% { opacity: 0.9; } 100% { translate: 0 -260%; scale: 2.2; opacity: 0; } }
+
+/* cold: an ice block closes around her */
+.hero--frost .hero__img { animation: freeze 0.9s ease-out forwards; }
+@keyframes freeze { to { filter: grayscale(0.6) sepia(1) hue-rotate(160deg) saturate(2.5) brightness(1.15); } }
+.fx__ice {
+  position: absolute;
+  inset: -2% 10% 0;
+  border: 3px solid #e8fbff;
+  border-radius: 14px 26px 12px 20px;
+  background: linear-gradient(125deg, #fff9 0 8%, #9fe4ff66 9% 45%, #fff7 46% 52%, #5cc4ff77 53%);
+  box-shadow: inset 0 0 26px #fff, 0 0 24px #9fe4ff;
+  transform-origin: 50% 100%;
+  animation: ice 0.7s 0.15s ease-out backwards;
+}
+@keyframes ice { from { scale: 1 0; opacity: 0; } }
+.fx--frost > i { left: calc(var(--i) * 9%); top: 0; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #bfefff; animation: snow 1.3s calc(var(--i) * -0.11s) linear infinite; }
+.fx--frost > i:nth-of-type(2n) { top: -12%; }
+.fx--frost > i:nth-of-type(3n) { top: -24%; }
+@keyframes snow { to { translate: 14px calc(var(--pitch) * 1.7); opacity: 0; } }
+
+/* sword: it sweeps across, then the two halves come apart */
+.hero__img--top { position: absolute; inset: 0; }
+.hero--blade .hero__img { clip-path: inset(56% 0 0 0); animation: cut-low 1.1s 0.3s ease-in forwards; }
+.hero--blade .hero__img--top { clip-path: inset(0 0 44% 0); animation: cut-top 1.1s 0.3s ease-in forwards; }
+@keyframes cut-top { 25% { translate: -4% -3%; } 100% { translate: -34% 34%; rotate: -38deg; opacity: 0.85; } }
+@keyframes cut-low { 25% { translate: 2% 0; } 100% { translate: 10% 4%; rotate: 9deg; } }
+.fx__sword { position: absolute; left: 42%; top: -5%; width: 18%; transform-origin: 50% 96%; animation: swing-sword 0.5s cubic-bezier(0.6, 0, 1, 1) forwards; }
+@keyframes swing-sword { from { rotate: -70deg; translate: -120% 0; } 70% { opacity: 1; } to { rotate: 115deg; translate: 90% 0; opacity: 0; } }
+.fx__slash { position: absolute; left: -5%; right: -5%; top: 55%; height: 5px; border-radius: 3px; background: #fff; box-shadow: 0 0 14px 4px #bfe4ff; rotate: 4deg; opacity: 0; animation: slash 0.45s 0.3s ease-out; }
+@keyframes slash { 0% { scale: 0 1; opacity: 1; } 60% { scale: 1; opacity: 1; } 100% { opacity: 0; } }
+
+/* lightning */
+.hero--storm .hero__img { animation: storm 1.2s steps(2, jump-none) forwards; }
+@keyframes storm {
+  20%, 60% { filter: brightness(4); }
+  40%, 80% { filter: brightness(0.3); }
+  100% { filter: brightness(0.15); transform: scale(1.05, 0.9); }
+}
+.fx--storm svg { position: absolute; left: 30%; bottom: 12%; width: 40%; height: 320%; filter: drop-shadow(0 0 14px #fff6a8); animation: bolt 0.9s steps(1) forwards; }
+@keyframes bolt { 0%, 30%, 60% { opacity: 1; } 15%, 45%, 100% { opacity: 0; } }
+
+/* ---------- fireflies ---------- */
+.flies { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.flies i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff3a0; box-shadow: 0 0 10px 3px #ffd54a99; animation: drift 6s ease-in-out infinite alternate; }
+@keyframes drift {
+  0% { transform: translate(0, 0); opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { transform: translate(34px, -40px); opacity: 0.3; }
+}

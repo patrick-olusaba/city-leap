@@ -1,0 +1,84 @@
+.wheel-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 18, 34, 0.62);
+  animation: fade-in 0.25s ease-out;
+}
+
+.wheel {
+  position: relative;
+  width: min(clamp(250px, 34vw, 430px), 92%);
+  max-height: 96%;
+}
+
+.wheel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+}
+
+.wheel__seg {
+  transition: opacity 0.3s, filter 0.3s;
+}
+
+.wheel__seg.is-dim {
+  opacity: 0.5;
+}
+
+.wheel__seg.is-win {
+  filter: brightness(1.25) drop-shadow(0 0 6px #fff);
+}
+
+.wheel__hub {
+  position: absolute;
+  top: 52.4%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.wheel__hub:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.wheel__note {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  background: #fff;
+  color: #1a2a44;
+  font-size: clamp(13px, 1.5vw, 18px);
+  font-weight: 800;
+  text-align: center;
+  transform: translateX(-50%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  animation: note-in 0.25s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes note-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.wheel__bulb { stroke: #fff6c4; animation: blink 0.8s steps(1) infinite; }
+.wheel__bulb--odd { animation-delay: -0.4s; }
+@keyframes blink { 50% { stroke: #c9892a; } }
