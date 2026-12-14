@@ -1,60 +1,50 @@
-/** A draped rope net: diamond mesh over a dome, every cord sagging between two knots. */
-const ROWS = 9;
-const COLS = 8;
+/** A loose weighted net draped over the runner: no rope or handle, wider than they are, with a wavy hem. */
+const GROUND = 184;
 
-type P = [number, number];
-const node = (row: number, col: number): P => {
-  const v = row / ROWS; // 0 = crown, 1 = hem
-  const u = ((col + (row % 2) / 2) / (COLS - 0.5)) * 2 - 1;
-  const half = 16 + 82 * Math.pow(v, 0.45); // bell shape
-  const wrinkle = Math.sin(row * 2.3 + col * 1.7) * 3;
-  return [100 + u * half + wrinkle, 16 + v * 176 + (1 - u * u) * -10 * (1 - v) + u * u * 14 * (1 - v) + wrinkle / 2];
+/** u runs left to right, v from the ridge (0) down to the hem (1). */
+const point = (u: number, v: number): [number, number] => {
+  const hill = Math.exp(-Math.pow(Math.abs(u - 0.57) / 0.33, 2.8));
+  const hem = GROUND + 8 * Math.sin(u * 23) + 4 * Math.sin(u * 9);
+  const taper = Math.pow(Math.sin(Math.PI * u), 0.8); // 0 at both ends, so the net closes onto the road
+  const ridge = hem - (30 + 160 * hill + 5 * Math.sin(u * 17)) * taper;
+  const drape = Math.pow(v, 0.85); // cords bunch near the ridge
+  return [6 + u * 288 + 7 * Math.sin(v * 5 + u * 11) * v * (1 - v), ridge + (hem - ridge) * drape];
 };
 
-const f = ([x, y]: P) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-const cord = (a: P, b: P, sag = 5) => `M${f(a)}Q${f([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag])} ${f(b)}`;
+const path = (at: (t: number) => [number, number], steps = 14) =>
+  Array.from({ length: steps + 1 }, (_, i) => {
+    const u = at(i / steps);
+    const [x, y] = point(Math.min(1, Math.max(0, u[0])), u[1]);
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join('');
 
-const knots: P[] = [];
+const LEAN = 0.22;
 const cords: string[] = [];
-for (let r = 0; r <= ROWS; r++) {
-  for (let c = 0; c < COLS; c++) {
-    knots.push(node(r, c));
-    if (r === ROWS) continue;
-    cords.push(cord(node(r, c), node(r + 1, c)));
-    const d = r % 2 ? c + 1 : c - 1; // the other diagonal
-    if (d >= 0 && d < COLS) cords.push(cord(node(r, c), node(r + 1, d)));
+for (let s = -LEAN; s <= 1 + 0.001; s += 0.055) {
+  // two slanted families cross into diamonds
+  for (const dir of [1, -1]) {
+    const from = dir > 0 ? s : s + LEAN;
+    const t0 = Math.max(0, Math.min(1, -from / (dir * LEAN)));
+    const t1 = Math.max(0, Math.min(1, (1 - from) / (dir * LEAN)));
+    const [a, b] = dir > 0 ? [t0, t1] : [t1, t0];
+    if (b - a > 0.02) cords.push(path((t) => { const v = a + (b - a) * t; return [from + dir * LEAN * v, v]; }));
   }
 }
-const edge = [0, COLS - 1].flatMap((c) => Array.from({ length: ROWS }, (_, r) => cord(node(r, c), node(r + 1, c), 3)));
-const crown = Array.from({ length: COLS - 1 }, (_, c) => cord(node(0, c), node(0, c + 1), -4));
-const hem = Array.from({ length: COLS - 1 }, (_, c) => cord(node(ROWS, c), node(ROWS, c + 1), 9));
 const mesh = cords.join('');
-const border = [...edge, ...crown, ...hem].join('');
-
-/** Outline, rope, then a dashed highlight that reads as twisted fibre. */
-function Rope({ d, width }: { d: string; width: number }) {
-  return (
-    <>
-      <path d={d} stroke="#2b1a08" strokeWidth={width + 2.2} />
-      <path d={d} stroke="#b98a4a" strokeWidth={width} />
-      <path d={d} stroke="#f4dba6" strokeWidth={width * 0.45} strokeDasharray="2.5 3" />
-    </>
-  );
-}
+const edge = path((t) => [t, 1], 60) + path((t) => [t, 0], 60);
+const weights = [0.01, 0.2, 0.45, 0.72, 0.99].map((u) => point(u, 1));
 
 export function Net() {
   return (
     <div className="fx fx--net">
-      <svg viewBox="0 0 200 210" preserveAspectRatio="none" fill="none" strokeLinecap="round">
-        <Rope d="M100 6V-240" width={5} />
-        <Rope d={mesh} width={2.4} />
-        <Rope d={border} width={4.2} />
-        {knots.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.6" fill="#8a5f2c" stroke="#2b1a08" strokeWidth="1" />)}
-        <circle cx="100" cy="8" r="9" fill="#8a5f2c" stroke="#2b1a08" strokeWidth="2.5" />
-        {Array.from({ length: COLS }, (_, c) => node(ROWS, c)).map(([x, y], i) => (
-          <g key={i} transform={`translate(${x} ${y + 6})`}>
-            <ellipse rx="7" ry="8" fill="#39435a" stroke="#0d1322" strokeWidth="2" />
-            <ellipse cx="-2" cy="-3" rx="2" ry="2.6" fill="#aab6cf" />
+      <svg viewBox="0 0 300 200" preserveAspectRatio="none" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d={mesh} stroke="#fff" strokeOpacity=".55" strokeWidth="2.6" />
+        <path d={mesh} stroke="#1a1c28" strokeWidth="1.1" />
+        <path d={edge} stroke="#1a1c28" strokeWidth="1.8" />
+        {weights.map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y + 3} r="6.5" fill="#0c0e16" />
+            <circle cx={x - 2} cy={y + 1} r="1.8" fill="#8f9bb5" />
           </g>
         ))}
       </svg>

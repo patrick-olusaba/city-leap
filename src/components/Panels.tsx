@@ -116,7 +116,6 @@ export function SettingsPanel({ g, onClose }: { g: Game; onClose: () => void }) 
       </label>
       <div className="setting">
         <span>Balance: KSh {formatMoney(g.balance, true)}</span>
-        <button className="btn btn--bar" disabled={g.phase !== 'idle'} onClick={g.resetBalance}>Reset to KSh 1 000</button>
       </div>
     </Modal>
   );

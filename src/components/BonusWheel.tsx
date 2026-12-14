@@ -21,6 +21,9 @@ const FILL: Record<WheelKind, [string, string]> = {
   flame: ['#d93d63', '#741033'],
 };
 
+/** One word under each symbol; the BONUS slice is already a word. */
+const WORD: Partial<Record<WheelKind, string>> = { heart: 'SAFE', flame: 'FIRE', blade: 'SWORD', frost: 'ICE', storm: 'SHOCK' };
+
 /** Also used, unlabelled and still, as the illustration in How to play. */
 export function WheelArt({ rotation = 0, winner }: { rotation?: number; winner?: number }) {
   return (
@@ -46,8 +49,11 @@ export function WheelArt({ rotation = 0, winner }: { rotation?: number; winner?:
         {WHEEL.map((kind, i) => (
           <g key={i} className={`wheel__seg${winner === undefined ? '' : i === winner ? ' is-win' : ' is-dim'}`}>
             <path d={wedge(i)} fill={`url(#seg-${kind})`} stroke="#e8f1ff" strokeWidth="1.8" />
-            <g transform={`rotate(${i * SEG}) translate(0 -66)`}>
+            <g transform={`rotate(${i * SEG}) translate(0 -70)`}>
               <WheelGlyph kind={kind} />
+              {WORD[kind] && (
+                <text y="24" textAnchor="middle" fontFamily="var(--font-logo)" fontSize="9" fill="#fff" stroke="#0b1b45" strokeWidth="2.6" paintOrder="stroke">{WORD[kind]}</text>
+              )}
             </g>
           </g>
         ))}

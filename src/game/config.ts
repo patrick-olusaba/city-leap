@@ -55,5 +55,5 @@ export const SEGMENT_TEXT: Record<WheelKind, string> = {
 
 /** Clockwise from the top. */
 export const WHEEL: readonly WheelKind[] = [
-  'heart', 'blade', 'heart', 'flame', 'heart', 'frost', 'bonus', 'heart', 'storm', 'heart',
+  'flame', 'heart', 'blade', 'heart', 'frost', 'bonus', 'heart', 'storm', 'heart',
 ];

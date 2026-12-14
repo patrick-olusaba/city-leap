@@ -135,7 +135,7 @@ export function useGame() {
     if (s.phase !== 'idle') return false;
     const stake = Math.min(Math.max(s.bet, MIN_BET), MAX_BET);
     if (stake > s.balance) {
-      say('lose', 'Not enough balance. Lower the bet or reset it in Settings.');
+      say('lose', 'Not enough balance. Lower the bet.');
       return false;
     }
     set({ balance: round2(s.balance - stake), bet: stake, core: createCore(stake), phase: 'playing', pose: 'idle', banner: null, auto });
@@ -202,9 +202,6 @@ export function useGame() {
 
   const toggleSound = () => set({ settings: { ...ref.current.settings, sound: !ref.current.settings.sound } });
   const toggleQuick = () => set({ settings: { ...ref.current.settings, quick: !ref.current.settings.quick } });
-  const resetBalance = () => {
-    if (ref.current.phase === 'idle') set({ balance: START_BALANCE });
-  };
 
   const { core, phase } = state;
   const hasWin = !!core && core.step > 0;
@@ -219,7 +216,7 @@ export function useGame() {
     canHalf: phase === 'playing' && !!core && canTakeHalf(core),
     wheelDurationMs: scaled(WHEEL_SPIN_MS),
     placeBet, dash, go, cashOut, cashOutHalf, spinWheel, onWheelLanded,
-    setBet, minBet, maxBet, nudgeBet, toggleSound, toggleQuick, resetBalance,
+    setBet, minBet, maxBet, nudgeBet, toggleSound, toggleQuick,
   };
 }
 
