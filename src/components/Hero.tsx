@@ -1,6 +1,4 @@
 import type { CSSProperties } from 'react';
-import run from '../assets/runner.webp';
-import still from '../assets/runner-still.webp';
 import type { Pose } from '../game/useGame';
 import { Net } from './Net';
 
@@ -37,17 +35,21 @@ function Effect({ pose }: { pose: Pose }) {
   return null;
 }
 
-/** The runner, facing right: a cut-out video loop. Poses are animated in scene.css. */
+/** One frame strip, stepped by CSS: phones do not reliably play an animated image. */
+const Runner = ({ top }: { top?: boolean }) => (
+  <div className={`hero__img${top ? ' hero__img--top' : ''}`}>
+    <i className="hero__frames" />
+  </div>
+);
+
+/** The runner, facing right. Poses are animated in scene.css. */
 export function Hero({ pose }: { pose: Pose }) {
-  const running = pose === 'hop' || pose === 'cheer';
   return (
     <div className={`hero hero--${pose}`}>
       <div className="hero__shadow" />
-      {/* both stay mounted so the run loop is already downloaded when a leap starts */}
-      <img className={`hero__img${running ? ' is-off' : ''}`} src={still} alt="" />
-      <img className={`hero__img hero__img--run${running ? '' : ' is-off'}`} src={run} alt="" />
+      <Runner />
       {/* the sword cuts her in two: a second copy supplies the other half */}
-      {pose === 'blade' && <img className="hero__img hero__img--top" src={still} alt="" />}
+      {pose === 'blade' && <Runner top />}
       <Effect pose={pose} />
     </div>
   );

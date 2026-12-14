@@ -9,11 +9,11 @@ export const TRAP_SLOTS = 25; // slot 25 = no trap on the road
 export const RTP_PERCENT = 98;
 
 export const START_BALANCE = 1_000; // KSh, refilled on every page load
-export const MIN_BET = 1;
-export const MAX_BET = 1_000;
-export const DEFAULT_BET = 1;
-export const BET_PRESETS = [1, 5, 100] as const;
-export const BET_LADDER = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1_000] as const;
+export const MIN_BET = 10;
+export const MAX_BET = 500;
+export const DEFAULT_BET = 10;
+export const BET_PRESETS = [10, 20, 50, 100] as const;
+export const BET_LADDER = [10, 20, 50, 100, 200, 500] as const;
 
 export const FESTIVAL_EVERY = 5; // festival lanterns open the wheel
 export const HALF_FROM_STEP = 5; // Cash Out Half unlocks here

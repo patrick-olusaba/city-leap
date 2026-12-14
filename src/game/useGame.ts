@@ -46,7 +46,7 @@ interface State {
 
 const initialState = (): State => ({
   balance: START_BALANCE,
-  bet: loadNumber(KEY_BET, DEFAULT_BET),
+  bet: Math.max(MIN_BET, Math.min(MAX_BET, loadNumber(KEY_BET, DEFAULT_BET))),
   phase: 'idle',
   core: null,
   pose: 'idle',

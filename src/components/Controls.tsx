@@ -1,4 +1,4 @@
-import { BET_PRESETS } from '../game/config';
+import { BET_PRESETS, MIN_BET } from '../game/config';
 import { formatMoney } from '../game/format';
 import type { Game } from '../game/useGame';
 import { DashGlyph } from './Icons';
@@ -18,6 +18,7 @@ export function Controls({ g }: { g: Game }) {
             aria-label="Bet amount"
             value={formatMoney(g.bet)}
             onChange={(e) => g.setBet(Number(e.target.value.replace(/\D/g, '') || 0))}
+            onBlur={() => g.setBet(Math.max(g.bet, MIN_BET))}
             onKeyDown={(e) => {
               if (e.key === 'Enter') g.placeBet();
             }}
