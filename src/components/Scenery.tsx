@@ -1,4 +1,3 @@
-/** Festival-dusk backdrop pieces. */
 
 export function Moon() {
   return (
@@ -23,7 +22,6 @@ export function Cloud() {
   );
 }
 
-/** Mountain ridge, stretched to the layer width. */
 export function Ridge({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">

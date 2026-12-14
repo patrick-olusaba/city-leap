@@ -1,6 +1,6 @@
 /* ---------- tokens ---------- */
 :root {
-  --pitch: clamp(64px, min(11.2vw, 19vh), 180px); /* distance between two eggs; the whole scene scales from this */
+  --pitch: clamp(64px, min(11.2vw, 19vh), 180px); /* the whole scene scales from this */
   --font-ui: "Figtree", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-logo: "Lilita One", Impact, "Arial Black", sans-serif;
 

@@ -9,14 +9,13 @@ interface SceneProps {
   step: number; // hops made
   pose: Pose;
   multiplier: (k: number) => number; // in hundredths
-  children?: ReactNode; // overlays: header, banner, wheel
+  children?: ReactNode;
 }
 
 const STEPS = Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1);
 const FLIES = Array.from({ length: 18 }, (_, i) => i);
 
 export function Scene({ step, pose, multiplier, children }: SceneProps) {
-  // The traveller takes one step, then the camera follows them along the bridge.
   const style = { '--step': Math.max(step - 1, 0), '--slot': Math.min(step, 1) } as CSSProperties;
 
   return (

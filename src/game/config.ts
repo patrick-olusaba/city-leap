@@ -16,7 +16,7 @@ export const BET_PRESETS = [10, 20, 50, 100] as const;
 export const BET_LADDER = [10, 20, 50, 100, 200, 500] as const;
 
 export const FESTIVAL_EVERY = 5; // festival lanterns open the wheel
-export const HALF_FROM_STEP = 5; // Cash Out Half unlocks here
+export const HALF_FROM_STEP = 5;
 export const BONUS_BOOST = 1.5; // BONUS: the final multiplier grows by this, and so does the risk
 
 /** Multiplier in hundredths (index = step, 0 = start). */

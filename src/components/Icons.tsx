@@ -71,7 +71,6 @@ export const FastForwardIcon = () => (
   </svg>
 );
 
-/** Arrow to a festival lantern, used on the DASH button. */
 export const DashGlyph = () => (
   <svg viewBox="0 0 50 26" width="44" height="23" aria-hidden="true">
     <path d="M2 13H22M15 6L23 13L15 20" {...stroked} stroke="#fff" strokeWidth={3} />

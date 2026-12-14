@@ -4,7 +4,7 @@ export type Rng = () => number;
 
 export interface Core {
   stake: number; // money currently at risk
-  step: number; // hops made (0 = at the cabin)
+  step: number; // hops made (0 = start)
   trap: number; // hidden trap slot, 1..TRAP_SLOTS
   halfUsed: boolean;
   bonuses: number[]; // steps where BONUS landed

@@ -15,7 +15,6 @@ export default function App() {
   const g = useGame();
   const [panel, setPanel] = useState<Panel>('none');
 
-  // Keyboard: Space/Enter = BET or GO, C = cash out, H = cash out half.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
